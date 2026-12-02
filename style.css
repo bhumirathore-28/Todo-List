@@ -1,0 +1,187 @@
+/* Base reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    min-height: 100%;
+    font-family: "Quicksand", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: #fff6f9;
+    background-image:
+        radial-gradient(#ffd6e4 1.6px, transparent 1.6px),
+        radial-gradient(#ffe8d6 1.6px, #fff6f9 1.6px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 1.25rem;
+    color: #5c414d;
+}
+
+body {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    border: 2.5px solid #ffd6e4;
+    border-radius: 28px;
+    padding: 2rem 1.75rem;
+    box-shadow:
+        0 10px 0 #ffe3ec,
+        0 20px 35px rgba(251, 111, 146, 0.14);
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+}
+
+
+h1 {
+    grid-column: 1 / -1;
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-align: center;
+    color: #ff5d8f;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.4rem;
+}
+
+h1::before {
+    content: "🍓 ";
+}
+
+h1::after {
+    content: " ✨";
+}
+
+
+input {
+    width: 100%;
+    padding: 0.78rem 1.05rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #5c414d;
+    background: #fff9fb;
+    border: 2px solid #ffe0ea;
+    border-radius: 18px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input::placeholder {
+    color: #cca3b2;
+}
+
+input:focus {
+    background: #ffffff;
+    border-color: #ff8fab;
+    box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
+}
+
+
+body > button {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #ffffff;
+    background: #ff7096;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #e0577c;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+
+body > button:hover {
+    background: #ff5d8f;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #e0577c;
+}
+
+body > button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #e0577c;
+}
+
+
+ul {
+    grid-column: 1 / -1;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.6rem;
+}
+
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 0.9rem;
+    background: #fff9fb;
+    border: 1.5px dashed #ffc2d4;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #5c414d;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+li::before {
+    content: "✿";
+    color: #ff8fab;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+li:hover {
+    background: #fff0f5;
+    border-style: solid;
+    border-color: #ff9ebb;
+    transform: translateY(-1px);
+}
+
+
+.delete {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #ff5d8f;
+    background: #ffe5ee;
+    border: 1.5px solid #ffc2d4;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.delete:hover {
+    background: #ff5d8f;
+    color: #ffffff;
+    border-color: #ff5d8f;
+}
+
+.delete:active {
+    transform: scale(0.94);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
